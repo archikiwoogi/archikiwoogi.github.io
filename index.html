@@ -21,8 +21,8 @@ function read(k, fallback){try{return JSON.parse(localStorage.getItem(k))||fallb
 function fresh(n){return {nick:n,id:Math.random().toString(36).slice(2)+Date.now(),gold:850,gem:120,stage:1,best:1,office:1,xp:0,owned:{0:1,1:1,5:1,6:1,10:1},team:[5,6,0,1,10],equip:Array(9).fill(0),rp:1000,wins:0,losses:0,clears:0,recruits:0,upgrades:0,tickets:5,date:day(),daily:{clear:0,recruit:0,arena:0,claims:{}},idleAt:Date.now(),savedAt:Date.now(),speed:1,auto:true}}
 let s=read(key,null), tab='team', battle=null, lastAttack=0, lastEnemyAttack=0, lastFrame=0, lastSave=0, skillAt=0, toastTimer, particles=[], paused=false, arena=null, frame=0, saveAvailable=true; const canvas=$('scene'), ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
 // 배포 시 아래 두 값을 입력하면 모든 이용자가 같은 프로젝트를 사용합니다.
-const DEFAULT_SUPABASE_URL = '';
-const DEFAULT_SUPABASE_PUBLISHABLE_KEY = '';
+const DEFAULT_SUPABASE_URL = 'https://dohbdgdypknyiklecnif.supabase.co';
+const DEFAULT_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_QdMGWRqUZBqbHo01_00hIg_kkF-4iFL';
 const config=(DEFAULT_SUPABASE_URL&&DEFAULT_SUPABASE_PUBLISHABLE_KEY)?{url:DEFAULT_SUPABASE_URL,key:DEFAULT_SUPABASE_PUBLISHABLE_KEY}:null;
 let migrationState=null, db=null, cloudUser=null, cloudReady=false, cloudBusy=false, cloudPending=false, cloudLast=0, cloudRows=null, rankBusy=false, rankLast=0, cloudBooting=true, nickBusy=false;
 function cloudStatus(message){$('cloudStatus').textContent=message; $('cloudStatus').title=message;}
